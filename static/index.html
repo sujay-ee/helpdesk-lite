@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HelpDesk Lite</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>HelpDesk Lite</h1>
+    <p class="subtitle">Support tickets for the platform team</p>
+  </header>
+
+  <section class="toolbar" aria-label="Filters">
+    <label>Search <input id="search" type="search" placeholder="Title or description"></label>
+    <label>Severity
+      <select id="severity">
+        <option value="">All</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </label>
+    <label>Status
+      <select id="status">
+        <option value="open">Open</option>
+        <option value="resolved">Resolved</option>
+        <option value="">All</option>
+      </select>
+    </label>
+    <label>Sort
+      <select id="sort">
+        <option value="newest">Newest first</option>
+        <option value="severity">Severity</option>
+      </select>
+    </label>
+    <button id="new-ticket" type="button">+ New ticket</button>
+  </section>
+
+  <form id="ticket-form" hidden>
+    <h2>New ticket</h2>
+    <label>Title <input name="title"></label>
+    <label>Reporter <input name="reporter" placeholder="Email or name"></label>
+    <label>Severity
+      <select name="severity">
+        <option value="">Not set</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </label>
+    <label>Description <textarea name="description" rows="3"></textarea></label>
+    <div class="form-actions">
+      <button type="submit">Create ticket</button>
+      <button type="button" id="cancel" class="secondary">Cancel</button>
+    </div>
+  </form>
+
+  <p id="summary" aria-live="polite"></p>
+  <p id="error" role="alert" hidden></p>
+  <main id="board"></main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
